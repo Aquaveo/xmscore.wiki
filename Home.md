@@ -1,3 +1,3 @@
 Welcome to the xmscore wiki!
 
-[Building Libraries](https://github.com/Aquaveo/xmscore/wiki/BuildingLibraries)
+[Building Libraries](https://github.com/Aquaveo/xmscore/wiki/Building-Libraries)
