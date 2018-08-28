@@ -1,5 +1,11 @@
 # Building Libraries
 
+### Things to know...
+* Options don't work together right now. When one is True, the others should be False.
+* Building the python builds doesn't add any libraries to your path.
+* Options in the profile used by the conan install MUST match options in the cmake command
+
+### Building
 1. Clone Repository
 2. Create a 'build' directory
 3. From the build directory run the conan install command
@@ -16,11 +22,11 @@ $ conan install -pr ../dev/<profile_name> ..
   arch=x86_64               # x86 or x86_64
   arch_build=x86_64         # x86 or x86_64
   compiler=Visual Studio    # visual studio, clang, gcc
-  compiler.version=15
+  compiler.version=14
   build_type=Release        # Release or Debug
   [options]
   <lib_name>:xms=True       # True or False
-  <lib_name>:pybind=True    # True or False
+  <lib_name>:pybind=False   # True or False
   <lib_name>:testing=True   # True or False
   [build_requires]
   [env]
@@ -33,5 +39,5 @@ cmake -DIS_PYTHON_BUILD=FALSE -DBUILD_TESTING=TRUE -DXMS_BUILD=TRUE ..
 cmake -DIS_PYTHON_BUILD=FALSE -DBUILD_TESTING=TRUE -DXMS_BUILD=TRUE -G "Visual Studio <version> <year> Win64" ..
 ```
   * IS_PYTHON_BUILD, BUILD_TESTING, XMS_BUILD should match the settings you chose in the profile.
-  * if your building 32-bit just remove the "Win64" from previous command
+  * if your building 32-bit just remove the "Win64" from previous command.
 5. If your on a system with make you can run the make command with its arguments. If you want to build with Visual Studio the cmake command generated you a visual studio project which you can open and use to build. Make sure to set the architecture and type to the settings in your profile you used to generate the files.
