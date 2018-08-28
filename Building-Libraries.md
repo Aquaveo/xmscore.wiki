@@ -32,7 +32,7 @@ $ conan install -pr ../dev/<profile_name> ..
   [env]
   ```
 4. Run the cmake command
-```python
+```bash
 # System with make
 $ cmake -DIS_PYTHON_BUILD=FALSE -DBUILD_TESTING=TRUE -DXMS_BUILD=TRUE ..
 # System with visual studio
