@@ -6,6 +6,8 @@
 ```bash
 $ conan install -pr ../dev/<profile_name> ..
 ```
+  * profile_name is the name of the profile you want to use. They are housed in a folder called dev in your root directory.
+  * Make sure the profile has the options and settings listed below.
   * if there is no dev folder or no profile in that folder you can create one with the following options
   ```python
   [settings]
