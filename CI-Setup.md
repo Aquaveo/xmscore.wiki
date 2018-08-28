@@ -8,9 +8,9 @@
 6. Click on the settings button next to the repository.
 7. Add the following environment variables in the 'Environment Variables' section
     - AQUAVEO_CONAN: https://conan.aquaveo.com
-    - CONAN_PASSWORD_SECRET: <see admin>
-    - CONAN_USER_SECRET: <see admin>
-    - GH_REPO_TOKEN: <see admin>
+    - CONAN_PASSWORD_SECRET: \<see admin\>
+    - CONAN_USER_SECRET: \<see admin\>
+    - GH_REPO_TOKEN: \<see admin\>
 8. Trigger a build!
 
 
@@ -23,6 +23,6 @@
 5. In the list of available repositories, select the repo that you are working with. If the repository your looking for is not in the list, talk to the repository admin.
 6. Click on the settings option at the top.
 7. Add the following environment variables in the 'Environment Variables' section
-    - CONAN_PASSWORD_SECRET: <see admin>
-    - CONAN_USER_SECRET: <see admin>
+    - CONAN_PASSWORD_SECRET: \<see admin\>
+    - CONAN_USER_SECRET: \<see admin\>
 8. Trigger a build!
