@@ -32,5 +32,6 @@ cmake -DIS_PYTHON_BUILD=FALSE -DBUILD_TESTING=TRUE -DXMS_BUILD=TRUE ..
 # System with visual studio
 cmake -DIS_PYTHON_BUILD=FALSE -DBUILD_TESTING=TRUE -DXMS_BUILD=TRUE -G "Visual Studio <version> <year> Win64" ..
 ```
+  * IS_PYTHON_BUILD, BUILD_TESTING, XMS_BUILD should match the settings you chose in the profile.
   * if your building 32-bit just remove the "Win64" from previous command
 5. If your on a system with make you can run the make command with its arguments. If you want to build with Visual Studio the cmake command generated you a visual studio project which you can open and use to build. Make sure to set the architecture and type to the settings in your profile you used to generate the files.
