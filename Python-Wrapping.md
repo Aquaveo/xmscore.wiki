@@ -79,3 +79,12 @@ class TestWrappedPython(unittest.TestCase)
 ```
 11. Add all the .cpp and .h files, created above, to the CMakeLists.txt file in the designated locations. (The python files get added automatically by the CI)
 12. Build, test, and fix as needed.
+
+# Testing
+After you have wrapped a library, it is good practice to test what you have done. Make sure you have written the python test files as described in the wrapping instructions, then do the following to test your code:
+1. Open a terminal in the directory your library was built to
+2. Run the test command
+```bash
+python -m unittest discover -v -p *_pyt.py -s ../../source_dir/python
+```
+You should see output for the tests you have written printed to the console.
