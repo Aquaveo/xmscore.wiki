@@ -26,15 +26,15 @@ PYBIND11_DECLARE_HOLDER_TYPE(T, boost::shared_ptr<T>);
 3. Create an _py file in the python directory for the root of the python module (i.e. <module_name>_py.cpp)
 4. In the file created in previous step add a PYBIND11_MODULE call like the following:
 ```c++
-PYBIND11_MODULE(<module_name>, m) {
+PYBIND11_MODULE(module_name, m) {
     m.doc() = "Documentation string";  // Documentation string for this module
     m.def("version", &version, "Get current version of library");
 
     // SubModule Definitions
-    py::module SubModuleName1= m.def_submodule("submodule_name_1");
-    initSubModuleName1(SubModuleName1);  // These functions will be shown in a later step
-    py::module SubModuleName2= m.def_submodule("submodule_name_2");
-    initSubModuleName2(SubModuleName2);
+    py::module SubModule1= m.def_submodule("submodule_name_1");
+    initSubModule1(SubModule1);  // These functions will be shown in a later step
+    py::module SubModule2= m.def_submodule("submodule_name_2");
+    initSubModulef2(SubModule2);
 
     // You can add as many sub-modules as your module requires.
 }
@@ -49,11 +49,33 @@ void initSubModule1(py::module &);
 
 // cpp
 void initSubmodule1(py::module &m) {
-    init subModClass1(m); // These functions are setup in a later step
-    init subModClass2(m):
+    initSubModClass1(m); // These functions are setup in a later step
+    initSubModClass2(m):
 }
 ```
+8. For each class you want to wrap create an _py.cpp and an _pyt.py file (i.e. SubModClass1_py.cpp, SubModClass1_pyt.py)
+9. Add all needed includes and code for the wrapping, and add the definition of the function to the _py.h file used for the submodule
+   * **NOTE: If you would like more detailed instruction on the wrapping code see either previous libraries or the [pybind documentation](https://pybind11.readthedocs.io/en/stable/).**
+```c++
+PYBIND11_DECLARE_HOLDER_TYPE(T, boost::shared::_ptr<T>);
+void initSubModClass1(py::module &m) {
+    py::class_<__WrappedClass__, boost::shared_ptr<__WrappedClass__>>(m, "SubModClass1")
+        .def(py::init(WrappedClass::New))  // Or other init function
+        .def("__str__", WrappedClass::ToString, "Get class as string.")  // String function
+        .def("wrapped_function", WrappedClass::Function, "Function doc string")
+    ;
+}
+```
+10. Write python tests for the functions you wrapped in the previous step in the _pyt file you created using the python [unittest framework](https://docs.python.org/3.6/library/unittest.html).
+```python
+import unittest
+import module_name
 
-# Installing
-
-# Testing
+class TestWrappedPython(unittest.TestCase)
+    def test_string_function(self):
+        x = module_name.submodule_name_1.SubModClass1()
+        expected_output = "expected_output string"
+        self.assertEqual(expected_output, str(x))
+```
+11. Add all the .cpp and .h files, created above, to the CMakeLists.txt file in the designated locations. (The python files get added automatically by the CI)
+12. Build, test, and fix as needed.
