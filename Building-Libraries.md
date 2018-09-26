@@ -36,7 +36,7 @@ $ conan install -pr ../dev/<profile_name> ..
 # System with make
 $ cmake -DIS_PYTHON_BUILD=FALSE -DBUILD_TESTING=TRUE -DXMS_BUILD=TRUE ..
 # System with visual studio
-$ cmake -DIS_PYTHON_BUILD=FALSE -DBUILD_TESTING=TRUE -DXMS_BUILD=TRUE -G "Visual Studio <version> <year> Win64" ..
+$ cmake -DIS_PYTHON_BUILD=FALSE -DBUILD_TESTING=TRUE -DXMS_BUILD=FALSE -G "Visual Studio <version> <year> Win64" ..
 ```
   * IS_PYTHON_BUILD, BUILD_TESTING, XMS_BUILD should match the settings you chose in the profile.
   * if your building 32-bit just remove the "Win64" from previous command.
