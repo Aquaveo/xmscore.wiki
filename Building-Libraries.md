@@ -4,6 +4,9 @@
 * Options don't work together right now. When one is True, the others should be False.
 * Building the python builds doesn't add any libraries to your path.
 * Options in the profile used by the conan install MUST match options in the cmake command
+* You must have conan installed
+* You must have xmsconan installed
+** This can be installed directly from git, `python -m pip install git+https://github.com/Aquaveo/xmsconan@stable`, or you can clone the repository and install it locally. 
 
 ### Building
 1. Clone Repository
